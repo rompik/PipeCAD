@@ -36,10 +36,10 @@ world_element = Project.World
 element_collection = DbElementCollection(world_element, type_filter)
 
 # Collect matching elements.
-matching_elements = element_collection.Collect()
+matching_elements = element_collection.Perform()
 ```
 
-### `Collect()`
+### `Perform()`
 
 Collects and returns the elements that match the filter.
 
@@ -50,5 +50,5 @@ world_element = Project.World
 element_collection = DbElementCollection(world_element, type_filter)
 
 # Collect matching elements.
-matching_elements = element_collection.Collect()
+matching_elements = element_collection.Perform()
 ```

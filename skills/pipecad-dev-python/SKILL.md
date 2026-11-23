@@ -94,6 +94,8 @@ dlg.show()
 
 ```
 
+PipeCAD uses the `PIPECAD_LANG` environment variable to select the interface language. For `PIPECAD_LANG=zh_CN`, it looks for `zh_CN.qm` in the `i18n` directory. Two batch files support translation: `lupdate.bat` updates translations from Python files, and `lrelease.bat` compiles translated `ts` files into `qm` files in `i18n`.
+
 ### 2. Project API
 
 ```py
@@ -243,7 +245,7 @@ elem = Project.World
 
 col = DbElementCollection(elem, typeFilter)
 
-siteList = col.Collect()
+siteList = col.Perform()
 
 ```
 
