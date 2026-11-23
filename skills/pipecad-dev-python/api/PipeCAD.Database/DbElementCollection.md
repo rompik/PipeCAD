@@ -35,8 +35,8 @@ world_element = Project.World
 
 element_collection = DbElementCollection(world_element, type_filter)
 
-# Collect matching elements.
-matching_elements = element_collection.Perform()
+# Perform collect.
+spcoList = col.Collect()
 ```
 
 ### `Perform()`
@@ -49,6 +49,6 @@ world_element = Project.World
 
 element_collection = DbElementCollection(world_element, type_filter)
 
-# Collect matching elements.
-matching_elements = element_collection.Perform()
+# Perform collect.
+spcoList = col.Collect()
 ```
