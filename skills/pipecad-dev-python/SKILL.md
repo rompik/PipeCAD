@@ -100,6 +100,35 @@ dlg.show()
 
 PipeCAD uses the `PIPECAD_LANG` environment variable to select the interface language. For `PIPECAD_LANG=zh_CN`, it looks for `zh_CN.qm` in the `i18n` directory. Two batch files support translation: `lupdate.bat` updates translations from Python files, and `lrelease.bat` compiles translated `ts` files into `qm` files in `i18n`.
 
+#### User Interface Customization
+
+There are two UIC file for `Catalogue` and `Design` module: `PipeCAD.Catalogue.xml` and `PipeCAD.Design.xml`. Here is the sample UIC config:
+
+```xml
+  <Category Key="HOME" Text="HOME_TEXT">
+    <Panel Key="HOME_AI" Text="HOME_AI_TEXT">
+      <Action Key="HOME_AI_ASSISTANT" Text="HOME_AI_ASSISTANT_TEXT" ToolTip="HOME_AI_ASSISTANT_TOOLTIP" Icon="ai_assistant.svg" Module="PipeCAD.AI.Assistant" Method="show()" />
+    </Panel>
+  </Category>
+```
+
++ `Category` is the ribbon category, `Key` is used for find it, `Text` is the display text.
++ `Panel` is the panel in the ribbon category, `Key` is used for find it, `Text` is the display text.
++ `Action` is the button in the panel, `Key` is used for find it, `Text` is the display text, `ToolTip` is the tooltip for the button, `Icon` is to set the button icon, icon file default path is `PipeCAD/icons/`, `Module` is for the python module name, `Method` is execute when the action button pushed.
+
+In order to switch different language, for UIC translation provide json translation files in `PipeCAD/i18n/`, for English language the translation file is en_US.json:
+
+```json
+{
+  "HOME_TEXT": "HOME", 
+  "HOME_AI_TEXT": "AI", 
+  "HOME_AI_ASSISTANT_TEXT": "Assistant", 
+  "HOME_AI_ASSISTANT_TOOLTIP": "AI Assistant", 
+}
+```
+
+Put the translation `Text` and `ToolTip` to match the UIC config, system will use the matched text for the UIC `Text` and `ToolTip`.
+
 ### 2. Project API
 
 ```py
