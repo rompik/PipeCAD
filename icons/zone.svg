@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   t="1794540277957"
+   class="icon"
+   viewBox="0 0 1024 1024"
+   version="1.1"
+   p-id="15620"
+   data-spm-anchor-id="a313x.search_index.0.i0.228e3a815WAsrX"
+   width="128"
+   height="128"
+   id="svg1"
+   sodipodi:docname="zone.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="6.7230387"
+     inkscape:cx="56.224576"
+     inkscape:cy="71.024431"
+     inkscape:window-width="2560"
+     inkscape:window-height="1494"
+     inkscape:window-x="-11"
+     inkscape:window-y="-11"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg1" />
+  <path
+     style="fill:#c3211a;fill-opacity:1;stroke:#000080;stroke-width:8"
+     d="m 668.74522,498.58407 1.18994,390.29969 157.0718,-89.24534 1.19,-390.29971 z"
+     id="path5" />
+  <path
+     style="fill:#c3211a;fill-opacity:1;stroke:#000080;stroke-width:8"
+     d="m 515.24321,390.2997 155.88189,-95.19504 145.17242,96.38498 -157.0718,96.38498 z"
+     id="path4" />
+  <path
+     style="fill:#c3211a;fill-opacity:1;stroke:#000080;stroke-width:8"
+     d="m 508.10358,803.20824 4.75975,-393.86953 152.31208,91.62523 2.37987,384.34998 z"
+     id="path3" />
+  <path
+     d="M851.78 610.94q171.89 69.28 171.89 177.21 0 98.61-147.9 167.23Q727.87 1024 512.01 1024q-214.53 0-363.1-68.62Q0.34 886.76 0.34 788.15q0-107.93 169.23-175.88V171.22q0-13.32 13.32-22.65L390.76 6q15.99-12 31.97 0L626.6 145.91q8 3.99 11.99 9.32 4 8 4 15.99v105.27l9.33-5.33q14.66-9.33 30.65 0l155.89 99.93q13.33 9.33 13.33 23.99v215.86zM406.74 63.29L249.5 172.55l157.24 107.93L565.3 171.22 406.74 63.29zM226.85 225.85v482.36l151.9 103.93V329.79l-151.9-103.94z m269.16 145.24l90.61-58.63v-86.61l-151.9 103.94v481.02l47.97-31.98V395.08q0-15.99 13.32-23.99z m170.56-42.64l-102.6 65.29 102.6 66.63 103.93-65.29-103.93-66.63z m-27.99 523.66V509.67l-99.93-63.96v343.78l99.93 62.62z m57.3-342.44v341.11l98.6-61.29V445.71l-98.6 63.96zM512 966.7q193.21 0 324.46-55.3 131.25-55.29 131.25-123.25 0-61.29-115.92-115.92v131.91q0 14.66-13.33 23.99l-155.89 99.93q-8 4-15.99 4-8 0-14.66-4l-147.9-94.6-81.29 55.96q-7.99 4-15.98 4-9.33 0-15.99-4L182.89 745.51q-13.32-9.32-13.32-22.65v-49.3Q57.64 726.86 57.64 788.15q0 67.96 131.25 123.25 131.25 55.3 323.13 55.3z"
+     fill="#13227a"
+     p-id="15621"
+     data-spm-anchor-id="a313x.search_index.0.i1.228e3a815WAsrX"
+     class="selected"
+     id="path1" />
+</svg>
