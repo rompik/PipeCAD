@@ -19,6 +19,9 @@ downloads/
 eggs/
 .eggs/
 lib/
+!/lib/
+/lib/*
+!/lib/omp/
 lib64/
 parts/
 sdist/
