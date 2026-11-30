@@ -60,3 +60,4 @@ Thumbs.db
 .pytest_cache/
 .coverage
 htmlcov/
+/skills/pipecad-dev-python/ai_promts/
