@@ -19,6 +19,21 @@ PipeCAD Professional Edition is **NOT FREE**, you can send email consult to buy 
 PipeCAD provide customization by Python. The python plugins locate in the python/PipeCAD folder.
 The Python plugins are open source with **MIT** license.
 
+### Translations
+
+After Python files in `python/PipeCAD` are pushed, the translation workflow updates
+`translations/*.ts` and compiles `i18n/*.qm`. If there are changes, it opens or
+updates a pull request targeting the source branch. New strings still need to be
+translated manually; the workflow extracts strings but does not translate them.
+After editing a `.ts` file, compile it with the same Qt version as the workflow,
+for example `pyside6-lrelease translations\ru_RU.ts -qm i18n\ru_RU.qm`, and
+include the updated `.qm` file before merging.
+For the workflow to open pull requests, enable **Allow GitHub Actions to create
+and approve pull requests** in the repository's Actions settings. Branch
+protection rules may also require the generated pull request to be reviewed.
+
+CII export documentation: [feature_dev/CII.md](feature_dev/CII.md).
+
 ## PipeCAD Sample
 
 Spooler project:
