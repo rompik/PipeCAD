@@ -45,4 +45,83 @@
         <translation>请添加管道分支BRANCH导出为PCF！</translation>
     </message>
 </context>
+<context>
+    <name>IsoSetupDialog</name>
+    <message>
+        <source>Isometrics Setup</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Add row</source>
+        <translation type="unfinished">添加行</translation>
+    </message>
+    <message>
+        <source>A new row is copied from the selected row.</source>
+        <translation type="unfinished">新行将复制所选行。</translation>
+    </message>
+    <message>
+        <source>Remove row</source>
+        <translation type="unfinished">删除行</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation type="unfinished">上移</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation type="unfinished">下移</translation>
+    </message>
+    <message>
+        <source>Select a row first.</source>
+        <translation type="unfinished">请先选择一行。</translation>
+    </message>
+    <message>
+        <source>Remove the selected table row?</source>
+        <translation type="unfinished">删除所选表格行？</translation>
+    </message>
+    <message>
+        <source>Choose configuration...</source>
+        <translation type="unfinished">选择配置文件...</translation>
+    </message>
+    <message>
+        <source>Select isometric configuration</source>
+        <translation type="unfinished">选择等轴测配置文件</translation>
+    </message>
+    <message>
+        <source>Configuration files (*.opt *.json);;All files (*)</source>
+        <translation type="unfinished">配置文件 (*.opt *.json);;所有文件 (*)</translation>
+    </message>
+    <message>
+        <source>Discard unsaved changes and load the selected configuration?</source>
+        <translation type="unfinished">放弃未保存的更改并加载所选配置文件？</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation type="unfinished">保存</translation>
+    </message>
+    <message>
+        <source>Save as...</source>
+        <translation type="unfinished">另存为...</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished">取消</translation>
+    </message>
+    <message>
+        <source>Select configuration save file</source>
+        <translation type="unfinished">选择配置保存文件</translation>
+    </message>
+    <message>
+        <source>Standard sheet size</source>
+        <translation type="unfinished">标准图纸尺寸</translation>
+    </message>
+    <message>
+        <source>Custom / no preset</source>
+        <translation type="unfinished">自定义 / 未选择</translation>
+    </message>
+    <message>
+        <source>A standard size sets Index, Width and Height in millimetres.</source>
+        <translation type="unfinished">标准尺寸设置索引以及以毫米为单位的宽度和高度。</translation>
+    </message>
+</context>
 </TS>

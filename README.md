@@ -33,6 +33,21 @@ Stabilizer project:
 
 PipeCAD generate piping isometric drawing by IsoAlgo:
 
+In Design, Piping > Isometrics > Setup edits the existing
+`IsoAlgo/IsoAlgo.opt` file in the PipeCAD installation directory. The editor loads settings
+from the file without substituting built-in defaults. Use **Choose
+configuration...** to select another `.opt` or `.json` file; the selected
+file's settings and path are then shown in the editor. Unsaved edits must be
+discarded before switching files. **Save** writes to the current configuration;
+**Save as...** prompts for a destination and saves a copy, which becomes the
+active configuration.
+Select a section on the left to edit its fields. Non-empty arrays of objects
+are shown as editable tables with add, remove, and row-order controls; other
+arrays can be edited using their individual items. In SheetLayout, the
+standard sheet size selector applies IsoAlgo's A1–A4 indices and fills in the
+width and height in millimetres; custom dimensions remain editable. IsoAlgo
+drawing generation through the Create Isometrics dialog is not yet implemented.
+
 ![PipeCAD ISO](docs/images/PipeCAD-ISO-03.png)
 ![PipeCAD ISO](docs/images/PipeCAD-ISO-04.png)
 
