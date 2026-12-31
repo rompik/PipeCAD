@@ -116,6 +116,24 @@ There are two UIC file for `Catalogue` and `Design` module: `PipeCAD.Catalogue.x
 + `Panel` is the panel in the ribbon category, `Key` is used for find it, `Text` is the display text.
 + `Action` is the button in the panel, `Key` is used for find it, `Text` is the display text, `ToolTip` is the tooltip for the button, `Icon` is to set the button icon, icon file default path is `PipeCAD/icons/`, `Module` is for the python module name, `Method` is execute when the action button pushed.
 
+#### PipeCAD Icons
+
+- Store application icons under the repository `icons/` directory and use SVG for new or converted icons. Use descriptive names without raster dimensions, such as `common/filter_clear.svg`.
+- Keep SVG icons vector-based and self-contained, with an explicit `viewBox`; do not wrap or embed the original PNG.
+- In Python, resolve the installed icon root from the application directory instead of `__file__` or a hard-coded install path:
+
+  ```py
+  self.iconsLibraryPath = os.path.join(
+      QCoreApplication.applicationDirPath(), "icons"
+  )
+  self.btnFilterClear.setIcon(
+      QIcon(os.path.join(self.iconsLibraryPath, "common", "filter_clear.svg"))
+  )
+  ```
+
+- In UIC XML, set `Icon` to a path relative to `icons/`, for example `Icon="common/reload.svg"`. Keep the XML and Python paths consistent with the asset filenames.
+- The `PipeCAD-sync.ps1` script copies the repository `icons/` tree into the testing installation; include new SVG files there so they are available at runtime.
+
 In order to switch different language, for UIC translation provide json translation files in `PipeCAD/i18n/`, for English language the translation file is en_US.json:
 
 ```json

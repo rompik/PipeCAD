@@ -71,4 +71,10 @@
 
   <Category Key="STRUCTURE" Text="STRUCTURE_TEXT">
   </Category>
+
+  <Category Key="DEVELOPER" Text="DEVELOPER_TEXT">
+    <Panel Key="DEVELOPER_LIBRARY" Text="DEVELOPER_LIBRARY_TEXT">
+      <Action Key="DEVELOPER_LIBRARY_RELOAD" Text="DEVELOPER_LIBRARY_RELOAD_TEXT" ToolTip="DEVELOPER_LIBRARY_RELOAD_TOOLTIP" Icon="common/reload.svg" Module="PipeCAD.Developer.LibraryReload" Method="show()" />
+    </Panel>
+  </Category>
 </UserInterfaceCustomization>
