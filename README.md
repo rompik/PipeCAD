@@ -19,6 +19,11 @@ PipeCAD Professional Edition is **NOT FREE**, you can send email consult to buy 
 PipeCAD provide customization by Python. The python plugins locate in the python/PipeCAD folder.
 The Python plugins are open source with **MIT** license.
 
+In Developer > Reload Python Libraries, select a library to enable **Reload**.
+The status below the button shows whether the reload is running, succeeded, or
+failed; failures also show an error dialog. Reloading runs on the UI thread, so
+the interface may temporarily pause for slow libraries.
+
 ### Translations
 
 After Python files in `python/PipeCAD` are pushed, the translation workflow updates

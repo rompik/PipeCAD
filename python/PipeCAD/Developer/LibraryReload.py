@@ -3,6 +3,10 @@ from PythonQt.QtGui import *
 
 import os
 import importlib
+import traceback
+
+from PipeCAD.Style import apply_widget_style
+from PipeCAD.Developer.FilterControls import create_filter_controls
 
 
 def _python_library_paths():
@@ -30,14 +34,15 @@ def _module_reloaded_message(module):
 class LibrariesDialog(QDialog):
     def __init__(self, parent = None):
         QDialog.__init__(self, parent)
+        apply_widget_style(self)
         
         self.PythonLibraries = _python_library_paths()
         self.PythonFiles = []
+        self.pendingReload = None
         self.iconsLibraryPath = os.path.join(
             QCoreApplication.applicationDirPath(), "icons"
         )
-        print("Icon folder path: {}".format(self.iconsLibraryPath))
-        
+       
         self.setupUi()
     # __init__
 
@@ -45,16 +50,10 @@ class LibrariesDialog(QDialog):
         
         self.setWindowTitle(self.tr("PipeCAD - Reload Python Libraries"))
         
-        self.txtSearch = QLineEdit("")
-        
-        self.btnFilterClear = QPushButton("")
-        self.btnFilterClear.setToolTip(self.tr("Clear Filter"))
-        self.btnFilterClear.setIcon(
-            QIcon(os.path.join(self.iconsLibraryPath, "common", "filter_clear.svg"))
+        self.txtSearch, self.btnFilterClear = create_filter_controls(
+            self, os.path.join(self.iconsLibraryPath, "common"), self.callSearch,
+            self.tr("Filter Python libraries"), self.tr("Clear"), self.tr("Clear Filter"),
         )
-        self.btnFilterClear.setIconSize( QSize( 16, 16 ) )
-        self.btnFilterClear.setMinimumSize( 24, 24 )  
-        self.btnFilterClear.setMaximumSize( 24, 24 )  
         
         self.lstLibrariesFiles = QListWidget()
         self.lstLibrariesFiles.setSelectionMode(1)
@@ -63,8 +62,15 @@ class LibrariesDialog(QDialog):
         
         
         self.btnReload = QPushButton(self.tr("Reload"))
-        self.btnReload.setMinimumSize( 350, 24 )  
-        self.btnReload.setMaximumSize( 350, 24 )  
+        self.btnReload.setObjectName("primary")
+        self.btnReload.setMinimumWidth(350)
+        self.reloadStatus = QLabel(self)
+        self.reloadStatus.setObjectName("muted")
+        self.reloadStatus.setWordWrap(True)
+
+        self.reloadTimer = QTimer(self)
+        self.reloadTimer.setSingleShot(True)
+        self.reloadTimer.timeout.connect(self._finishReload)
         
         self.hBoxLayFilter = QHBoxLayout()
         self.hBoxLayFilter.addWidget(self.txtSearch)
@@ -74,18 +80,63 @@ class LibrariesDialog(QDialog):
         self.vBoxLayMain.addLayout(self.hBoxLayFilter)
         self.vBoxLayMain.addWidget(self.lstLibrariesFiles)
         self.vBoxLayMain.addWidget(self.btnReload)
+        self.vBoxLayMain.addWidget(self.reloadStatus)
         
         self.callCollect()
          
         # Callbacks
-        self.txtSearch.textChanged.connect(self.callSearch)
-        self.btnFilterClear.clicked.connect(self.callFilterClear)
         self.btnReload.clicked.connect(self.callReload)
+        self.lstLibrariesFiles.itemSelectionChanged.connect(self._selectionChanged)
+        self._selectionChanged()
         
-    def callReload(self):
-        for item in self.lstLibrariesFiles.selectedItems():
-            importlib.reload(importlib.import_module(item.text()))
-            print(_module_reloaded_message(item.text()))
+    def _updateReloadButton(self):
+        self.btnReload.setEnabled(
+            self.pendingReload is None and bool(self.lstLibrariesFiles.selectedItems())
+        )
+
+    def _selectionChanged(self, *args):
+        self._updateReloadButton()
+        if self.pendingReload is None:
+            items = self.lstLibrariesFiles.selectedItems()
+            if items:
+                self.reloadStatus.setText(self.tr("Ready to reload: %s") % items[0].text())
+            else:
+                self.reloadStatus.setText(self.tr("Select a library to reload."))
+
+    def callReload(self, *args):
+        if self.pendingReload is not None:
+            return
+        items = self.lstLibrariesFiles.selectedItems()
+        if not items:
+            self._selectionChanged()
+            return
+        self.pendingReload = str(items[0].text())
+        self._updateReloadButton()
+        self.reloadStatus.setText(self.tr("Reloading: %s...") % self.pendingReload)
+        self.reloadStatus.repaint()
+        self.btnReload.repaint()
+        self.reloadTimer.start(0)
+
+    def _finishReload(self):
+        name = self.pendingReload
+        error_message = None
+        try:
+            importlib.reload(importlib.import_module(name))
+        except Exception as error:
+            traceback.print_exc()
+            self.reloadStatus.setText(self.tr("Reload failed: %s") % name)
+            error_message = "%s: %s" % (type(error).__name__, error)
+        else:
+            self.reloadStatus.setText(self.tr("Reloaded: %s") % name)
+            print(_module_reloaded_message(name))
+        finally:
+            self.pendingReload = None
+            self._updateReloadButton()
+        if error_message is not None:
+            QMessageBox.critical(
+                self, self.tr("Reload Python Libraries"),
+                self.tr("Could not reload %s:\n%s") % (name, error_message),
+            )
 
     def callSearch(self):
         self.lstLibrariesFiles.clear()
@@ -106,13 +157,6 @@ class LibrariesDialog(QDialog):
     def tr(self, text, comment=None):
         return QCoreApplication.translate(self.__class__.__name__, text, comment)
     
-    def callFilterClear(self):
-        self.lstLibrariesFiles.clear()
-        self.txtSearch.clear()
-
-        for macro in self.PythonFiles:
-            if self.txtSearch.text.upper() in macro.upper():
-                self.lstLibrariesFiles.addItem(macro)
             
     def get_filepaths(self, directory):
         """

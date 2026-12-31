@@ -1,0 +1,39 @@
+QDialog { font-family: "Segoe UI"; font-size: 15px; background: #f8fafd; color: #1b2738; }
+QLabel { color: #1b2738; }
+QLabel#pageTitle { font-size: 32px; font-weight: bold; }
+QLabel#sectionTitle { font-size: 20px; font-weight: bold; }
+QLabel#muted { color: #64748b; }
+QFrame#sidebar { background: #f0f4f9; border-right: 1px solid #d7dfe9; }
+QFrame#card { background: white; border: 1px solid #d4dce7; border-radius: 7px; }
+QFrame#footer { border-top: 1px solid #d7dfe9; background: #f8fafd; }
+QFrame#propertiesPanel { background: #f8fafd; border: 1px solid #d4dce7; border-radius: 5px; }
+QLineEdit, QComboBox, QListWidget, QTreeWidget, QTableWidget, QTabWidget, QScrollArea {
+ font-family: "Segoe UI"; font-size: 15px;
+ background: white; border: 1px solid #cbd5e1; border-radius: 5px;
+ selection-background-color: #cfe2ff; selection-color: #132b51;
+}
+QLineEdit, QComboBox { padding: 7px; min-height: 26px; }
+QListWidget::item, QTreeWidget::item { padding: 4px; }
+QTableWidget::item { padding: 5px; }
+QListWidget::item:selected, QTreeWidget::item:selected, QTableWidget::item:selected {
+ background-color: #cfe2ff; color: #132b51;
+}
+QPushButton {
+ font-family: "Segoe UI"; font-size: 18px; background: #fff; color: #233247;
+ border: 1px solid #bfcbd9; border-radius: 5px; padding: 8px 13px; min-height: 30px;
+}
+QPushButton:hover { background: #edf5ff; border-color: #3280db; }
+QPushButton:disabled { color: #9aa5b3; background: #f2f4f7; }
+QPushButton#primary { color: white; background: #0969da; border-color: #0969da; font-weight: bold; }
+QPushButton#primary:hover { background: #0759b8; }
+QPushButton#navActive { text-align: left; color: #0755b2; background: #d6e7ff;
+ border: 0; border-left: 4px solid #0969da; font-size: 20px; font-weight: bold; }
+QPushButton#navInactive { text-align: left; background: transparent; border: 0; font-size: 20px; }
+QPushButton#drawerToggle { text-align: left; font-weight: bold; background: #f1f5fa; }
+QPushButton#iconButton { padding: 5px; min-height: 32px; }
+QPushButton#filterClear { padding: 0px 13px; min-height: 0px; }
+QHeaderView::section { background: #f1f5fa; padding: 6px; border: 0;
+ border-bottom: 1px solid #d4dce7; font-size: 14px; font-weight: bold; }
+QTabBar::tab { min-width: 110px; padding: 8px; background: #f5f7fb; font-size: 14px; }
+QTabBar::tab:selected { color: #0755b2; background: white;
+ border-bottom: 3px solid #0969da; }

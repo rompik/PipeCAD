@@ -61,3 +61,6 @@ Thumbs.db
 .coverage
 htmlcov/
 /skills/pipecad-dev-python/ai_promts/
+
+# Local tests
+/tests/
